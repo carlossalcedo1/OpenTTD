@@ -1637,6 +1637,12 @@ STR_CONFIG_SETTING_AVERAGE_HEIGHT_PLATEAUS                      :Plateaus
 STR_CONFIG_SETTING_VARIETY                                      :Variety distribution: {STRING2}
 STR_CONFIG_SETTING_VARIETY_HELPTEXT                             :Choose if the map contains both mountains and flat areas. The higher the variety, the more differences in elevation between mountainous and flat areas
 
+# Tooltips for disabled map generation options when using Original generator
+STR_CONFIG_SETTING_VARIETY_HELPTEXT_DISABLED_ORIGINAL           :{BLACK}Variety is only available with TerraGenesis terrain generator
+STR_CONFIG_SETTING_ROUGHNESS_OF_TERRAIN_HELPTEXT_DISABLED_ORIGINAL :{BLACK}Smoothness is only available with TerraGenesis terrain generator
+STR_MAPGEN_BORDER_TYPE_TOOLTIP_DISABLED_ORIGINAL                :{BLACK}Border type is only available with TerraGenesis terrain generator
+
+
 STR_CONFIG_SETTING_RIVER_AMOUNT                                 :River amount: {STRING2}
 STR_CONFIG_SETTING_RIVER_AMOUNT_HELPTEXT                        :Choose how many rivers to generate
 
@@ -6016,3 +6022,4 @@ STR_BADGE_CONFIG_FILTERS                                        :{WHITE}Badge Fi
 STR_BADGE_CONFIG_PREVIEW                                        :Preview Image
 STR_BADGE_CONFIG_NAME                                           :Name
 STR_BADGE_FILTER_ANY_LABEL                                      :Any {STRING}
+
