@@ -509,6 +509,14 @@ struct GenerateLandscapeWindow : public Window {
 	 */
 	void OnInvalidateData([[maybe_unused]] int data = 0, [[maybe_unused]] bool gui_scope = true) override
 	{
+
+		/* This fix address and adds dynamic tooltips that explain certain map generation options that are disabed when using Original terrain generator
+		 *
+		 * ADDED Three new tool tips to English.txt
+		*	STR_CONFIG_SETTING_VARIETY_HELPTEXT_DISABLED_ORIGINAL           :{BLACK}Variety is only available with TerraGenesis terrain generator
+			STR_CONFIG_SETTING_ROUGHNESS_OF_TERRAIN_HELPTEXT_DISABLED_ORIGINAL :{BLACK}Smoothness is only available with TerraGenesis terrain generator
+			STR_MAPGEN_BORDER_TYPE_TOOLTIP_DISABLED_ORIGINAL                :{BLACK}Border type is only available with TerraGenesis terrain generator
+		 */
 		if (!gui_scope) return;
 		/* Update the climate buttons */
 		this->SetWidgetLoweredState(WID_GL_TEMPERATE, _settings_newgame.game_creation.landscape == LandscapeType::Temperate);
@@ -516,13 +524,34 @@ struct GenerateLandscapeWindow : public Window {
 		this->SetWidgetLoweredState(WID_GL_TROPICAL,  _settings_newgame.game_creation.landscape == LandscapeType::Tropic);
 		this->SetWidgetLoweredState(WID_GL_TOYLAND,   _settings_newgame.game_creation.landscape == LandscapeType::Toyland);
 
+
+		//ORIGINAL CODE
+		// this->SetWidgetDisabledState(WID_GL_SMOOTHNESS_PULLDOWN, _settings_newgame.game_creation.land_generator == LG_ORIGINAL);
+		// this->SetWidgetDisabledState(WID_GL_VARIETY_PULLDOWN, _settings_newgame.game_creation.land_generator == LG_ORIGINAL);
+		// this->SetWidgetDisabledState(WID_GL_BORDERS_PULLDOWN, _settings_newgame.game_creation.land_generator == LG_ORIGINAL);
+
 		/* You can't select smoothness / non-water borders if not terragenesis */
 		if (mode == GLWM_GENERATE) {
-			this->SetWidgetDisabledState(WID_GL_SMOOTHNESS_PULLDOWN, _settings_newgame.game_creation.land_generator == LG_ORIGINAL);
-			this->SetWidgetDisabledState(WID_GL_VARIETY_PULLDOWN, _settings_newgame.game_creation.land_generator == LG_ORIGINAL);
-			this->SetWidgetDisabledState(WID_GL_BORDERS_PULLDOWN, _settings_newgame.game_creation.land_generator == LG_ORIGINAL);
-			this->SetWidgetsDisabledState(_settings_newgame.game_creation.land_generator == LG_ORIGINAL || !_settings_newgame.construction.freeform_edges || _settings_newgame.game_creation.water_borders == BorderFlag::Random,
-					WID_GL_WATER_NW, WID_GL_WATER_NE, WID_GL_WATER_SE, WID_GL_WATER_SW);
+			//THIS IF STATEMENT CHECKS GENERATION MODE, stores generation type in "is_original variable"
+			bool is_original = _settings_newgame.game_creation.land_generator == LG_ORIGINAL;
+
+
+			//original code, sets certain graphics parameters as needed
+			this->SetWidgetDisabledState(WID_GL_SMOOTHNESS_PULLDOWN, is_original);
+			this->SetWidgetDisabledState(WID_GL_VARIETY_PULLDOWN, is_original);
+			this->SetWidgetDisabledState(WID_GL_BORDERS_PULLDOWN, is_original);
+
+			// NEW CODE - > get the widget, use NWidgetCore as it handles buttons, dropdowns, and text boxes
+			//Set the tooltip to the new ones, if it is the original one.
+			this->GetWidget<NWidgetCore>(WID_GL_VARIETY_PULLDOWN)->SetToolTip(
+				is_original ? STR_CONFIG_SETTING_VARIETY_HELPTEXT_DISABLED_ORIGINAL : STR_CONFIG_SETTING_VARIETY_HELPTEXT);
+			this->GetWidget<NWidgetCore>(WID_GL_SMOOTHNESS_PULLDOWN)->SetToolTip(
+				is_original ? STR_CONFIG_SETTING_ROUGHNESS_OF_TERRAIN_HELPTEXT_DISABLED_ORIGINAL : STR_CONFIG_SETTING_ROUGHNESS_OF_TERRAIN_HELPTEXT);
+			this->GetWidget<NWidgetCore>(WID_GL_BORDERS_PULLDOWN)->SetToolTip(
+				is_original ? STR_MAPGEN_BORDER_TYPE_TOOLTIP_DISABLED_ORIGINAL : STR_MAPGEN_BORDER_TYPE_TOOLTIP);
+
+
+			//Original code for another part of the project (unchanged)
 
 			this->SetWidgetLoweredState(WID_GL_WATER_NW, _settings_newgame.game_creation.water_borders.Test(BorderFlag::NorthWest));
 			this->SetWidgetLoweredState(WID_GL_WATER_NE, _settings_newgame.game_creation.water_borders.Test(BorderFlag::NorthEast));
